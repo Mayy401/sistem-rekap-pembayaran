@@ -1,0 +1,376 @@
+/* =========================================================
+   UANG KAS — Tampilan (navy + emas)
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --navy:#182444;
+  --navy-2:#243665;
+  --indigo:#2b3a72;
+  --gold:#e6a92c;
+  --gold-soft:#ffd873;
+  --accent:#3a63d0;
+  --green:#159a5a;
+  --amber:#c77d0a;
+  --red:#cf3f3f;
+  --bg:#eef1f8;
+  --card:#ffffff;
+  --line:#e6eaf3;
+  --text:#1a2138;
+  --muted:#7b83a0;
+  --shadow:0 8px 24px rgba(20,30,60,.08);
+  --shadow-sm:0 2px 8px rgba(20,30,60,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(1200px 400px at 100% -10%, #e3e8fb 0%, transparent 60%),
+    var(--bg);
+  color:var(--text);line-height:1.55;letter-spacing:-.01em;
+}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+a{color:inherit}
+
+/* ---------- Logo ---------- */
+.logo{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.logo.lg{width:60px;height:60px;border-radius:16px}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(100deg,var(--navy) 0%,var(--indigo) 100%);
+  color:#fff;padding:13px 22px;flex-wrap:wrap;gap:12px;
+  box-shadow:0 4px 20px rgba(15,22,50,.22);
+}
+.topbar .brand{font-weight:800;font-size:1.08rem;display:flex;align-items:center;gap:11px}
+.topbar .brand small{display:block;font-weight:500;font-size:.72rem;color:#aab6df;letter-spacing:.02em;margin-top:1px}
+.topbar nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.topbar nav a{
+  color:#dbe2f5;text-decoration:none;font-size:.9rem;font-weight:600;
+  padding:8px 14px;border-radius:8px;transition:.15s;
+}
+.topbar nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+.topbar nav a.danger{color:#ffc4c4}
+.topbar nav a.danger:hover{background:rgba(255,90,90,.18)}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:940px;margin:26px auto;padding:0 18px}
+.wrap.narrow{max-width:540px}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow-sm);
+}
+.card h2{font-size:1.08rem;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.card h2::before{content:"";width:4px;height:18px;border-radius:3px;background:var(--gold);display:inline-block}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-head h2{margin:0}
+
+/* ---------- Stat cards ---------- */
+.stat-cards{display:flex;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.stat{
+  flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:7px;
+  box-shadow:var(--shadow-sm);
+}
+.stat.big{
+  background:linear-gradient(120deg,var(--navy),var(--indigo));color:#fff;border:none;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stat.big::after{
+  content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;
+  border-radius:50%;background:radial-gradient(circle,rgba(230,169,44,.28),transparent 70%);
+}
+.stat-label{font-size:.82rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.stat.big .stat-label{color:#b9c4e8}
+.stat-value{font-size:1.7rem;font-weight:800}
+.stat.big .stat-value{font-size:2rem}
+
+/* ---------- Forms ---------- */
+label{display:block;font-size:.86rem;font-weight:600;margin:14px 0 6px;color:#2a3350}
+label .req{color:var(--red);font-weight:600;font-size:.76rem}
+input{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+  font-size:.95rem;background:#fafbfe;font-family:inherit;color:var(--text);transition:.15s;
+}
+input::placeholder{color:#a7adc4}
+input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3.5px rgba(58,99,208,.14)}
+.sep{border:none;border-top:1px solid var(--line);margin:20px 0}
+
+.row-form{display:flex;gap:11px;flex-wrap:wrap;align-items:flex-end}
+.row-form input{flex:1;min-width:150px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  border:none;border-radius:10px;padding:12px 18px;font-size:.92rem;font-weight:700;
+  cursor:pointer;background:#eef1f9;color:var(--text);transition:.15s;white-space:nowrap;
+  font-family:inherit;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#2f56bd);color:#fff;box-shadow:0 4px 12px rgba(58,99,208,.28)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 10px rgba(21,154,90,.25)}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 3px 10px rgba(199,125,10,.22)}
+.btn-red{background:var(--red);color:#fff}
+.btn-sm{padding:9px 13px;font-size:.83rem}
+.btn-block{width:100%;margin-top:20px}
+
+/* ---------- Table ---------- */
+.table-scroll{overflow-x:auto;margin:0 -4px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.93rem}
+.tbl th,.tbl td{padding:13px 12px;text-align:left;vertical-align:middle}
+.tbl thead th{
+  font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+  font-weight:700;border-bottom:2px solid var(--line);
+}
+.tbl tbody tr{transition:.12s}
+.tbl tbody tr:hover{background:#f7f9fe}
+.tbl tbody td{border-bottom:1px solid var(--line)}
+.tbl .saldo{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.ta-right{text-align:right}
+.inline-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline-form input{width:135px;flex:none}
+
+/* ---------- Alerts ---------- */
+.alert{padding:13px 17px;border-radius:11px;margin-bottom:20px;font-size:.92rem;font-weight:600;display:flex;align-items:center;gap:9px}
+.alert::before{font-size:1.05rem}
+.alert.success{background:#e7f7ee;color:#0f6338;border:1px solid #c2e8d3}
+.alert.success::before{content:"✓"}
+.alert.error{background:#fdecec;color:#9c2626;border:1px solid #f2c6c6}
+.alert.error::before{content:"!"}
+
+/* ---------- Live badge ---------- */
+.live{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--green);font-weight:700;background:#e7f7ee;padding:5px 11px;border-radius:20px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}100%{opacity:.3;transform:scale(.8)}}
+.updated{font-size:.8rem;margin:14px 0 0}
+.muted{color:var(--muted)}
+
+/* ---------- Auth page ---------- */
+.auth-bg{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(700px 300px at 20% 0%, rgba(230,169,44,.16), transparent 60%),
+    linear-gradient(135deg,var(--navy),#0f1730);
+  padding:20px;
+}
+.auth-card{
+  background:#fff;border-radius:20px;padding:36px 30px;width:100%;max-width:390px;
+  box-shadow:0 30px 70px rgba(8,12,35,.45);
+}
+.auth-head{text-align:center;margin-bottom:24px}
+.auth-head .logo.lg{margin:0 auto 14px}
+.auth-head h1{font-size:1.45rem;font-weight:800}
+.auth-head p{color:var(--muted);margin:5px 0 0;font-size:.9rem}
+
+/* ---------- Footer ---------- */
+.foot{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 0 30px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:600px){
+  .topbar{padding:12px 16px}
+  .stat-value{font-size:1.45rem}
+  .stat.big .stat-value{font-size:1.7rem}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:4px 0;background:#fff}
+  .tbl tbody tr:hover{background:#fff}
+  .tbl td{border:none!important;padding:9px 15px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  .tbl td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.78rem}
+  .tbl td[data-label=""]::before{content:""}
+  .inline-form{width:100%}
+  .inline-form input{flex:1;width:auto}
+}
+
+/* =========================================================
+   TAMBAHAN v3 — avatar, status, progress, search, logo editor
+   ========================================================= */
+.stat-sub{font-size:.95rem;font-weight:600;color:var(--muted);margin-left:4px}
+.stat.big .stat-sub{color:#b9c4e8}
+
+/* ---- Search ---- */
+.search{
+  width:240px;max-width:100%;padding:9px 14px 9px 36px;border:1.5px solid var(--line);
+  border-radius:24px;font-size:.9rem;background:#fafbfe url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237b83a0' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.5' y2='16.5'/%3E%3C/svg%3E") no-repeat 12px center;
+}
+.search:focus{outline:none;border-color:var(--accent);background-color:#fff;box-shadow:0 0 0 3.5px rgba(58,99,208,.14)}
+.search.full{width:100%;margin-bottom:16px}
+
+/* ---- Member list ---- */
+.member-list{display:flex;flex-direction:column;gap:12px}
+.member{
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;
+  transition:.15s;
+}
+.member:hover{border-color:#d3dbef;box-shadow:0 4px 14px rgba(20,30,60,.06)}
+.member-main{display:flex;align-items:center;gap:14px}
+.avatar{
+  width:44px;height:44px;flex:none;border-radius:12px;color:#fff;font-weight:700;
+  font-size:.95rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(20,30,60,.18);
+}
+.member-info{flex:1;min-width:0}
+.member-name{font-weight:700;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.member-sub{font-size:.8rem;color:var(--muted);margin-top:2px}
+.member-saldo{font-weight:800;font-size:1.12rem;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---- Status pill ---- */
+.pill{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.pill.ok{background:#e7f7ee;color:#0f6338}
+.pill.warn{background:#fff3e0;color:#9a5a06}
+.pill.off{background:#f0f1f6;color:#7b83a0}
+
+/* ---- Progress bar ---- */
+.progress{height:6px;border-radius:6px;background:#eef1f8;margin-top:8px;overflow:hidden;max-width:320px}
+.progress span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),#5a83e6);transition:width .4s ease}
+
+/* ---- Member actions (admin) ---- */
+.member-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.member-actions .inline-form{flex:1}
+.btn-ghost-red{background:#fff;color:var(--red);border:1.5px solid #f2c6c6}
+.btn-ghost-red:hover{background:#fdecec}
+.empty-hint{margin-top:14px}
+
+/* ---- Logo editor (settings) ---- */
+.logo-editor{display:flex;gap:18px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fafbfe;margin-bottom:6px}
+.logo-current img{width:72px;height:72px;border-radius:16px;object-fit:cover;box-shadow:0 4px 12px rgba(20,30,60,.15);background:#fff}
+.logo-fields{flex:1;min-width:0}
+.logo-fields label{margin-top:0}
+input[type=file]{padding:9px;background:#fff;cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;margin-top:10px;font-size:.86rem;color:var(--muted)}
+.check input{width:auto}
+
+@media(max-width:600px){
+  .card-head{flex-direction:column;align-items:stretch;gap:10px}
+  .card-head .live{align-self:flex-start}
+  .search{width:100%}
+  .member-main{flex-wrap:wrap}
+  .member-saldo{width:100%;text-align:right}
+  .member-actions{flex-direction:column;align-items:stretch}
+  .member-actions .inline-form{width:100%}
+  .logo-editor{flex-direction:column;text-align:center}
+}
+
+/* =========================================================
+   TAMBAHAN v4 — tab pos pembayaran & editor pos
+   ========================================================= */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{
+  text-decoration:none;padding:10px 18px;border-radius:24px;font-weight:700;font-size:.9rem;
+  background:#fff;color:var(--muted);border:1.5px solid var(--line);transition:.15s;
+}
+.tab:hover{border-color:#c6d0ea;color:var(--navy)}
+.tab.active{background:linear-gradient(120deg,var(--navy),var(--indigo));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(24,36,68,.25)}
+.tab-add{color:var(--accent);border-style:dashed}
+.tab-add:hover{background:#eef3ff}
+
+.note-inline{font-size:.8rem;font-weight:500}
+
+/* Editor pos (settings) */
+.pos-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.pos-row input[type=text]{flex:2;min-width:140px}
+.pos-row input[type=number]{flex:1;min-width:110px}
+
+@media(max-width:600px){
+  .tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .tab{white-space:nowrap}
+  .pos-row{flex-direction:column;align-items:stretch}
+  .pos-row .btn{width:100%}
+}
+
+/* =========================================================
+   TAMBAHAN v5 — dana masuk per bulan, klik nama, modal
+   ========================================================= */
+.tip{font-size:.83rem;margin:-6px 0 14px}
+
+/* Dana masuk per bulan */
+.bulanan{display:flex;flex-direction:column;gap:10px}
+.bulan-row{display:flex;align-items:center;gap:12px}
+.bulan-label{width:90px;flex:none;font-size:.85rem;font-weight:600;color:#2a3350}
+.bulan-bar{flex:1;height:14px;border-radius:8px;background:#eef1f8;overflow:hidden}
+.bulan-bar span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
+.bulan-total{width:110px;flex:none;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;font-size:.9rem}
+
+/* Klik nama */
+.member.clickable{cursor:pointer}
+.nama-link{cursor:pointer;border-bottom:1.5px dotted #b7c0dd}
+.nama-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.member-saldo{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.lihat{font-size:.72rem;font-weight:600;color:var(--accent)}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,22,45,.55);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:100;
+}
+.modal-overlay.show{display:flex;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal-card{
+  background:#fff;border-radius:18px;padding:24px;width:100%;max-width:440px;
+  max-height:85vh;overflow:auto;box-shadow:0 30px 70px rgba(8,12,35,.4);position:relative;
+  animation:pop .18s ease;
+}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.modal-close{
+  position:absolute;top:14px;right:16px;border:none;background:#f0f1f6;width:32px;height:32px;
+  border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--muted);line-height:1;
+}
+.modal-close:hover{background:#e2e5ee;color:var(--text)}
+.modal-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:30px}
+.modal-head h3{font-size:1.15rem}
+.modal-sub{font-size:.82rem}
+.tbl.mini th,.tbl.mini td{padding:10px 8px}
+.mini-note{font-size:.72rem;color:var(--amber);font-weight:600}
+.modal-total{margin-top:14px;padding-top:14px;border-top:2px solid var(--line);text-align:right;font-size:.95rem;color:var(--muted)}
+.modal-total b{color:var(--navy);font-size:1.2rem;margin-left:6px}
+
+@media(max-width:600px){
+  .bulan-label{width:64px;font-size:.8rem}
+  .bulan-total{width:88px;font-size:.82rem}
+  .member.clickable .member-saldo{width:auto}
+}
+
+/* =========================================================
+   TAMBAHAN v6 — pengeluaran kas & riwayat
+   ========================================================= */
+.expense-card{border:1.5px solid #f3d3d3;background:#fffafa}
+.sub-h{font-size:.95rem;margin:20px 0 12px;color:#2a3350}
+.riwayat-list{display:flex;flex-direction:column;gap:8px}
+.riwayat-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;
+  border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;transition:.15s;
+}
+.riwayat-row:hover{border-color:#e6b9b9;box-shadow:0 3px 10px rgba(20,30,60,.06)}
+.riwayat-ket{font-weight:700;font-size:.95rem}
+.riwayat-sub{font-size:.78rem;margin-top:2px}
+.riwayat-nom{font-weight:800;color:var(--red);white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.riwayat-nom .lihat{color:var(--accent)}
+
+@media(max-width:600px){ .expense-card .row-form input{width:100%} }
+
+/* =========================================================
+   TAMBAHAN v7 — input saldo massal
+   ========================================================= */
+.batch-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.seg{display:inline-flex;background:#eef1f9;border-radius:24px;padding:3px}
+.seg-opt{padding:7px 18px;border-radius:20px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--muted);transition:.15s}
+.seg-opt input{display:none}
+.seg-opt.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(20,30,60,.15)}
+.batch-fill{display:flex;gap:8px;flex-wrap:wrap}
+.batch-fill input{width:130px}
+.batch-list{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.batch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px}
+.batch-row:nth-child(odd){background:#f7f9fe}
+.batch-name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;min-width:0}
+.batch-name small{font-weight:500}
+.avatar.sm{width:32px;height:32px;border-radius:9px;font-size:.72rem;box-shadow:none}
+.batch-input{width:130px;flex:none}
+@media(max-width:600px){
+  .batch-toolbar{flex-direction:column}
+  .batch-fill{width:100%}.batch-fill input{flex:1}
+  .batch-input{width:110px}
+}

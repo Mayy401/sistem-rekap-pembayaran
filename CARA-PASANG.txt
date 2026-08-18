@@ -1,0 +1,119 @@
+===================================================
+  WEBSITE UANG KAS + POS PEMBAYARAN (Kas, PDL, dll)
+===================================================
+
+PENTING (struktur baru):
+  Data password database sekarang ada di file TERPISAH: "koneksi.php".
+  -> koneksi.php  : kamu edit SEKALI, JANGAN pernah ditimpa saat update.
+  -> config.php   : mesin aplikasi, BEBAS ditimpa setiap update.
+  Dengan begini, saat update kamu bisa menimpa SEMUA file .php lain
+  tanpa takut kehilangan password database.
+
+===================================================
+  MEMPERBAIKI ERROR "undefined function ..."
+===================================================
+Error itu muncul karena config.php / auth.php di server masih versi LAMA.
+Perbaiki begini (SEKALI beres):
+
+1. Buat/siapkan file "koneksi.php" (dari paket ini), isi 4 baris database:
+       DB_HOST = localhost
+       DB_NAME = (nama database kamu, mis. ulnqedg0_kas)
+       DB_USER = (username database, mis. ulnqedg0_user)
+       DB_PASS = (password database)
+   Upload ke folder yang sama (public_html/files).
+
+2. TIMPA SEMUA file .php + style.css di server dengan versi baru dari paket
+   ini (config.php, auth.php, api.php, dashboard.php, index.php, settings.php,
+   login.php, logout.php, style.css). koneksi.php TIDAK usah ditimpa lagi.
+
+3. Buka website -> tekan Ctrl+F5 (hard refresh). Error hilang.
+
+Mulai sekarang, kalau ada update: cukup timpa file .php + style.css,
+JANGAN sentuh koneksi.php. Data & password aman.
+
+---------------------------------------------------
+A. UPGRADE DATABASE (kalau belum pernah dijalankan)
+---------------------------------------------------
+- phpMyAdmin > pilih database > Import > "upgrade.sql" > Go.
+  (Menambah fitur multi-pos. Data lama masuk ke pos "Kas".)
+  Kalau muncul "Duplicate column kategori_id" = sudah pernah, abaikan.
+
+---------------------------------------------------
+B. PEMASANGAN BARU (dari nol)
+---------------------------------------------------
+1. Buat database di cPanel, catat nama db/user/password.
+2. phpMyAdmin > Import > "db.sql".
+3. Edit "koneksi.php": isi DB_NAME, DB_USER, DB_PASS.
+4. Upload semua file (.php termasuk koneksi.php, style.css, logo.svg) + folder uploads.
+   Set permission folder "uploads" ke 755.
+5. Buka: publik = /  |  login = /login.php
+6. Login: admin / admin123 -> ganti di Pengaturan.
+
+---------------------------------------------------
+FITUR
+---------------------------------------------------
+- Pos pembayaran (tab): Kas, PDL/Baju, dst. Kelola di Pengaturan > Kelola Pos.
+  Isi Target untuk pos berharga tetap (mis. PDL 150000) -> muncul status
+  Lunas/Kurang/Belum + progress. Kas biasa isi 0.
+- Klik NAMA anggota (di publik & dashboard) -> rincian bayar per bulan.
+- Kartu "Dana Masuk per Bulan" per pos.
+- Ganti logo & nama: Pengaturan > Identitas & Logo (folder uploads harus 755).
+- Auto-login admin 30 hari sampai Logout. Publik update tiap 4 detik.
+
+DAFTAR FILE:
+  koneksi.php   -> data database (EDIT SEKALI, jangan ditimpa)
+  config.php    -> mesin + fungsi (boleh ditimpa)
+  auth.php      -> login & auto-login
+  api.php       -> data JSON realtime + rincian bulanan
+  dashboard.php -> panel admin
+  index.php     -> halaman publik
+  settings.php  -> pengaturan (pos, logo, akun)
+  login.php / logout.php
+  style.css / logo.svg
+  db.sql (install baru) / upgrade.sql (upgrade DB lama)
+  uploads/      -> folder logo (permission 755)
+
+===================================================
+  FITUR BARU: PENGELUARAN KAS (BAGI RATA)
+===================================================
+CARA PASANG:
+1. phpMyAdmin > pilih database > Import > "upgrade-pengeluaran.sql" > Go.
+   (Membuat tabel pengeluaran & pengeluaran_detail + kolom pengeluaran_id.)
+   Kalau muncul "Duplicate column pengeluaran_id" = sudah pernah, abaikan.
+2. Timpa file: config.php, dashboard.php, api.php, style.css (versi baru).
+3. Buka dashboard, pilih tab "Kas", tekan Ctrl+F5.
+
+CARA PAKAI:
+- Di tab Kas muncul kotak "Pengeluaran Kas". Isi nominal (mis. 30000) +
+  keterangan, klik "Proses Pengeluaran".
+- Sistem membagi nominal RATA ke semua anggota, dibatasi saldo masing-masing:
+  yang saldonya kecil hanya membayar sebesar saldonya, kekurangannya dibagi
+  ulang ke anggota lain yang masih mampu, sampai nominal terpenuhi.
+- Jika total saldo kas < nominal pengeluaran -> muncul peringatan dan
+  pengeluaran DIBATALKAN (saldo tidak berubah).
+- Semua tersimpan sebagai riwayat. Klik baris "Riwayat Pengeluaran"
+  untuk melihat siapa menanggung berapa.
+- Proses memakai transaksi database (BEGIN/COMMIT/ROLLBACK): kalau ada
+  error di tengah, tidak ada perubahan yang tersimpan sebagian.
+
+CATATAN: fitur ini hanya tampil di pos yang namanya mengandung "Kas".
+
+===================================================
+  FITUR BARU: INPUT SALDO MASSAL
+===================================================
+Tidak ada perubahan database. Cukup timpa dashboard.php + style.css, Ctrl+F5.
+
+CARA PAKAI (di dashboard, tiap pos):
+- Ada kotak "Input Saldo Massal" berisi SEMUA anggota + kolom nominal.
+- Pilih "Tambah" atau "Kurangi".
+- (Opsional cepat) ketik nominal di "Isi semua" -> klik "Isi semua"
+  untuk mengisi semua kolom sekaligus (mis. semua bayar 3000).
+- Kosongkan kolom anggota yang TIDAK membayar (biar tidak berubah).
+- Klik "Simpan Perubahan Semua" -> semua berubah sekali jalan, halaman
+  hanya reload SEKALI (tidak perlu scroll berulang).
+- Kolom kosong/0 = tidak ada perubahan.
+- Semua tersimpan dalam satu transaksi DB (gagal di tengah = batal semua).
+- Saat "Kurangi", jika nominal melebihi saldo, otomatis dibatasi agar
+  saldo tidak minus.
+
+Tombol +/- per baris di "Daftar Anggota" tetap ada untuk edit satuan.
